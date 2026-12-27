@@ -7,9 +7,10 @@ import { redis, queue, User, Order, Event } from './db.js';
 import { release, startWorker } from './dispatch.js';
 import { extraRoutes, seedAdmin } from './extra.js';
 
-app.get('/', (_req, res) => res.redirect('/docs'));
+
 const app = express();
 app.use(express.json({ verify: (req, _res, buf) => { req.raw = buf; } }));
+app.get('/', (_req, res) => res.redirect('/docs'));
 
 const fail = (status, code, message) => { throw Object.assign(new Error(message), { status, code }); };
 const sign = (u) => jwt.sign({ id: u.id, role: u.role }, process.env.JWT_SECRET, { expiresIn: '7d' });
