@@ -7,6 +7,7 @@ import { redis, queue, User, Order, Event } from './db.js';
 import { release, startWorker } from './dispatch.js';
 import { extraRoutes, seedAdmin } from './extra.js';
 
+app.get('/', (_req, res) => res.redirect('/docs'));
 const app = express();
 app.use(express.json({ verify: (req, _res, buf) => { req.raw = buf; } }));
 
